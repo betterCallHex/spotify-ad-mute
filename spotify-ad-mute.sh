@@ -1,5 +1,6 @@
 #!/bin/zsh
 state_file="$HOME/.spotify-ad-mute-volume"
+ad_volume_percent=20
 
 spotify() { osascript -e "tell application \"Spotify\" to $1" 2>/dev/null }
 
@@ -8,9 +9,10 @@ while true; do
     url=$(spotify 'return spotify url of current track')
     if [[ $url == spotify:ad:* ]]; then
       if [[ ! -f $state_file ]]; then
-        spotify 'return sound volume' > "$state_file"
-        spotify 'set sound volume to 0'
-        echo "$(date '+%F %T') ad detected, muted"
+        volume=$(spotify 'return sound volume')
+        echo $volume > "$state_file"
+        spotify "set sound volume to $(( volume * ad_volume_percent / 100 ))"
+        echo "$(date '+%F %T') ad detected, volume lowered"
       fi
     elif [[ -n $url && -f $state_file ]]; then
       spotify "set sound volume to $(<"$state_file")"

@@ -1,6 +1,6 @@
 # spotify-ad-mute
 
-Mutes the Spotify desktop app on macOS while an ad plays, then restores your volume.
+Lowers the Spotify desktop app to 20% of your volume while an ad plays, then restores it. Change `ad_volume_percent` in `spotify-ad-mute.sh` to pick another level (0 mutes).
 
 It checks Spotify once a second through AppleScript; ads report a `spotify:ad:` URL.
 
