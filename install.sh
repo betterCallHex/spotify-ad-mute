@@ -1,19 +1,19 @@
 #!/bin/zsh
 set -e
 label=local.spotify-ad-mute
-script="$HOME/.local/bin/spotify-ad-mute.sh"
+bin="$HOME/.local/bin/spotify-ad-mute"
 plist="$HOME/Library/LaunchAgents/$label.plist"
 
-mkdir -p "${script:h}" "${plist:h}" "$HOME/Library/Logs"
-cp "${0:A:h}/spotify-ad-mute.sh" "$script"
-chmod +x "$script"
+mkdir -p "${bin:h}" "${plist:h}" "$HOME/Library/Logs"
+swiftc -O -o "$bin" "${0:A:h}/spotify-ad-mute.swift"
+rm -f "$bin.sh"
 cat > "$plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
   <key>Label</key><string>$label</string>
-  <key>ProgramArguments</key><array><string>$script</string></array>
+  <key>ProgramArguments</key><array><string>$bin</string></array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>StandardOutPath</key><string>$HOME/Library/Logs/spotify-ad-mute.log</string>
