@@ -43,8 +43,5 @@ func update() {
 }
 
 setvbuf(stdout, nil, _IOLBF, 0)
-DistributedNotificationCenter.default().addObserver(
-    forName: .init("com.spotify.client.PlaybackStateChanged"), object: nil, queue: .main
-) { _ in update() }
-update()
+Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in update() }
 RunLoop.main.run()
